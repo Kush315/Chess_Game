@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Royal Chess Game</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="chessboard.css">
+</head>
+<body>
+    <div class="background-overlay"></div>
+    
+    <header class="game-header">
+        <div class="header-content">
+            <h1 class="game-title">
+                <i class="fas fa-chess-king"></i>
+                Royal Chess
+                <i class="fas fa-chess-queen"></i>
+            </h1>
+            <p class="game-subtitle">Experience the ultimate strategy game</p>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <div id="setup-form" class="setup-container">
+            <div class="form-card">
+                <div class="card-header">
+                    <i class="fas fa-users"></i>
+                    <h2>Game Setup</h2>
+                </div>
+                
+                <form id="player-setup" class="modern-form">
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-gamepad"></i>
+                            Game Mode
+                        </label>
+                        <select id="mode" class="form-select" required>
+                            <option value="pvp">Player vs Player</option>
+                            <option value="pvc">Player vs Computer</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" id="difficulty-label" hidden>
+                        <label class="form-label">
+                            <i class="fas fa-chart-line"></i>
+                            Difficulty
+                        </label>
+                        <select id="difficulty" class="form-select">
+                            <option value="easy">Easy</option>
+                            <option value="medium">Medium</option>
+                            <option value="hard">Hard</option>
+                        </select>
+                    </div>
+
+                    <div class="players-section">
+                        <div class="player-card white-player">
+                            <h3><i class="fas fa-chess-pawn"></i> White Player</h3>
+                            <div class="form-group">
+                                <label class="form-label">Player Name</label>
+                                <input type="text" id="white-player" class="form-input" placeholder="Enter your name" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Class</label>
+                                <select id="white-class" class="form-select" required>
+                                    <option value="">Select Class</option>
+                                    <option value="1st">1st</option><option value="2nd">2nd</option><option value="3rd">3rd</option>
+                                    <option value="4th">4th</option><option value="5th">5th</option><option value="6th">6th</option>
+                                    <option value="7th">7th</option><option value="8th">8th</option><option value="9th">9th</option>
+                                    <option value="10th">10th</option><option value="11th">11th</option><option value="12th">12th</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="player-card black-player" id="black-player-section">
+                            <h3><i class="fas fa-chess-pawn"></i> Black Player</h3>
+                            <div class="form-group" id="black-player-label">
+                                <label class="form-label">Player Name</label>
+                                <input type="text" id="black-player" class="form-input" placeholder="Enter player 2 name" required>
+                            </div>
+                            <div class="form-group" id="black-class-label">
+                                <label class="form-label">Class</label>
+                                <select id="black-class" class="form-select" required>
+                                    <option value="">Select Class</option>
+                                    <option value="1st">1st</option><option value="2nd">2nd</option><option value="3rd">3rd</option>
+                                    <option value="4th">4th</option><option value="5th">5th</option><option value="6th">6th</option>
+                                    <option value="7th">7th</option><option value="8th">8th</option><option value="9th">9th</option>
+                                    <option value="10th">10th</option><option value="11th">11th</option><option value="12th">12th</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-trophy"></i>
+                            Match Series
+                        </label>
+                        <input type="number" id="series-count" class="form-input" min="1" max="100" value="1" required>
+                    </div>
+
+                    <button type="submit" class="start-game-btn">
+                        <i class="fas fa-play"></i>
+                        Start Game
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div id="game-area" class="game-area" style="display:none;">
+            <div class="game-header-section">
+                <div class="game-status-container">
+                    <div id="status" class="game-status"></div>
+                    <div id="player-info" class="player-info"></div>
+                </div>
+                
+                <div class="game-controls">
+                    <button id="restartBtn" class="control-btn restart-btn">
+                        <i class="fas fa-redo"></i>
+                        Restart
+                    </button>
+                    
+                    <button id="musicToggle" class="control-btn music-btn" onclick="toggleMusic()">
+                        <i class="fas fa-volume-up"></i>
+                        Music
+                    </button>
+                    
+                    <button id="theme-toggle-btn" class="control-btn theme-btn">
+                        <i class="fas fa-palette"></i>
+                        Themes
+                    </button>
+                </div>
+            </div>
+
+            <div id="theme-wrapper" class="theme-wrapper">
+                <div id="theme-selection" class="theme-selection">
+                    <h3>Choose Board Theme</h3>
+                    <div class="theme-options">
+                        <div class="theme-option" data-theme="theme-default">
+                            <div class="theme-preview theme-default-preview"></div>
+                            <span>Classic</span>
+                        </div>
+                        <div class="theme-option" data-theme="theme-wood">
+                            <div class="theme-preview theme-wood-preview"></div>
+                            <span>Wooden</span>
+                        </div>
+                        <div class="theme-option" data-theme="theme-blue">
+                            <div class="theme-preview theme-blue-preview"></div>
+                            <span>Ocean</span>
+                        </div>
+                        <div class="theme-option" data-theme="theme-green">
+                            <div class="theme-preview theme-green-preview"></div>
+                            <span>Forest</span>
+                        </div>
+                        <div class="theme-option" data-theme="theme-gray">
+                            <div class="theme-preview theme-gray-preview"></div>
+                            <span>Modern</span>
+                        </div>
+                        <div class="theme-option" data-theme="theme-dark">
+                            <div class="theme-preview theme-dark-preview"></div>
+                            <span>Dark</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chessboard-container">
+                <div id="chessboard" class="chessboard theme-default"></div>
+            </div>
+
+            <div class="tournament-section">
+                <div class="tournament-header">
+                    <i class="fas fa-trophy"></i>
+                    <h3>Tournament Stats</h3>
+                </div>
+                <div class="tournament-table-container">
+                    <table id="tournament-table" class="tournament-table">
+                        <thead>
+                            <tr>
+                                <th>Player</th>
+                                <th>Class</th>
+                                <th>Wins</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="white-row">
+                                <td id="white-player-name">-</td>
+                                <td id="white-player-class">-</td>
+                                <td id="white-player-wins" class="wins-cell">0</td>
+                            </tr>
+                            <tr class="black-row">
+                                <td id="black-player-name">-</td>
+                                <td id="black-player-class">-</td>
+                                <td id="black-player-wins" class="wins-cell">0</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="gameover-modal" class="modal" style="display:none;">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <i class="fas fa-crown"></i>
+                <h2>Game Over</h2>
+            </div>
+            <div class="modal-body">
+                <span id="gameover-message"></span>
+            </div>
+            <div class="modal-footer">
+                <button id="modal-restart" class="modal-btn primary">
+                    <i class="fas fa-redo"></i>
+                    Play Again
+                </button>
+                <button id="modal-quit" class="modal-btn secondary">
+                    <i class="fas fa-times"></i>
+                    Quit
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio elements -->
+    <audio id="backgroundMusic" src="background.mp3" loop></audio>
+    <audio id="moveSound" src="move.wav"></audio>
+
+    <!-- Loading spinner -->
+    <div id="loading-spinner" class="loading-spinner" style="display: none;">
+        <div class="spinner">
+            <i class="fas fa-chess-knight"></i>
+        </div>
+        <p>Loading game...</p>
+    </div>
+
+    <script>
+        <!-- Add this script at the very beginning of your index.html, right after the opening <head> tag -->
+// filepath: c:\Users\91822\OneDrive\Desktop\Intern_work\Final_Chess\chess-game\chess-game\index.html
+// Check if this is a fresh reload/visit
+window.addEventListener('load', function() {
+    // Check if we came from splash page or if this is a direct visit/reload
+    const fromSplash = sessionStorage.getItem('fromSplash');
+    const gameStarted = sessionStorage.getItem('gameStarted');
+    
+    // If not coming from splash and no game in progress, redirect to splash
+    if (!fromSplash && !gameStarted) {
+        // Clear any existing session data
+        sessionStorage.clear();
+        // Redirect to splash page
+        window.location.href = 'landing.html';
+        return;
+    }
+    
+    // Clear the splash flag if it exists (user is now on main page)
+    if (fromSplash) {
+        sessionStorage.removeItem('fromSplash');
+    }
+});
+
+// Set flag when game actually starts
+function markGameAsStarted() {
+    sessionStorage.setItem('gameStarted', 'true');
+}
+
+// Clear game flag when explicitly going back to setup
+function clearGameSession() {
+    sessionStorage.removeItem('gameStarted');
+}
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const modeSelect = document.getElementById('mode');
+            const difficultyLabel = document.getElementById('difficulty-label');
+            const blackPlayerSection = document.getElementById('black-player-section');
+            const blackPlayerInput = document.getElementById('black-player');
+            const blackClassSelect = document.getElementById('black-class');
+
+            function toggleFields() {
+                const isPvC = modeSelect.value === 'pvc';
+
+                difficultyLabel.hidden = !isPvC;
+                blackPlayerSection.style.display = isPvC ? 'none' : 'block';
+
+                blackPlayerInput.required = !isPvC;
+                blackClassSelect.required = !isPvC;
+            }
+
+            toggleFields();
+            modeSelect.addEventListener('change', toggleFields);
+
+            // Theme toggle functionality
+            const themeToggleBtn = document.getElementById('theme-toggle-btn');
+            const themeSelection = document.getElementById('theme-selection');
+            const themeOptions = document.querySelectorAll('.theme-option');
+            const chessboard = document.getElementById('chessboard');
+
+            // Set default active theme
+            document.querySelector('[data-theme="theme-default"]').classList.add('active');
+
+            // Toggle theme selection dialog
+            themeToggleBtn.addEventListener('click', () => {
+                const isVisible = themeSelection.style.display === 'block';
+                themeSelection.style.display = isVisible ? 'none' : 'block';
+                
+                if (!isVisible) {
+                    themeSelection.classList.add('show');
+                } else {
+                    themeSelection.classList.remove('show');
+                }
+            });
+
+            // Handle theme selection
+            themeOptions.forEach(option => {
+                option.addEventListener('click', () => {
+                    // Remove active class from all options
+                    themeOptions.forEach(opt => opt.classList.remove('active'));
+                    
+                    // Add active class to selected option
+                    option.classList.add('active');
+                    
+                    // Apply theme to chessboard
+                    const selectedTheme = option.getAttribute('data-theme');
+                    
+                    // Remove all existing theme classes
+                    const themeClasses = ['theme-default', 'theme-wood', 'theme-blue', 'theme-green', 'theme-gray', 'theme-dark'];
+                    themeClasses.forEach(theme => {
+                        chessboard.classList.remove(theme);
+                    });
+                    
+                    // Add selected theme class
+                    chessboard.classList.add(selectedTheme);
+                    
+                    // Also apply theme to all chess squares if they exist
+                    const squares = document.querySelectorAll('.square');
+                    squares.forEach(square => {
+                        themeClasses.forEach(theme => {
+                            square.classList.remove(theme);
+                        });
+                        square.classList.add(selectedTheme);
+                    });
+                    
+                    // Hide theme selection after selection
+                    setTimeout(() => {
+                        themeSelection.style.display = 'none';
+                        themeSelection.classList.remove('show');
+                    }, 300);
+                });
+            });
+
+            // Close theme selection when clicking outside
+            document.addEventListener('click', (e) => {
+                if (!themeToggleBtn.contains(e.target) && !themeSelection.contains(e.target)) {
+                    themeSelection.style.display = 'none';
+                    themeSelection.classList.remove('show');
+                }
+            });
+
+            // Add checkmate detection function
+            function isCheckmate(color) {
+                // Check if the king is in check
+                if (!isInCheck(color)) {
+                    return false;
+                }
+                
+                // Get all pieces of the current color
+                const pieces = document.querySelectorAll(`.piece[data-color="${color}"]`);
+                
+                // Try all possible moves for all pieces
+                for (let piece of pieces) {
+                    const pieceType = piece.dataset.piece;
+                    const currentSquare = piece.parentElement;
+                    const currentPos = getSquarePosition(currentSquare);
+                    
+                    // Get all valid moves for this piece
+                    const validMoves = getValidMoves(pieceType, currentPos, color);
+                    
+                    // Test each valid move
+                    for (let move of validMoves) {
+                        // Simulate the move
+                        const targetSquare = getSquareAt(move.row, move.col);
+                        const capturedPiece = targetSquare.firstElementChild;
+                        
+                        // Make the move temporarily
+                        targetSquare.appendChild(piece);
+                        
+                        // Check if this move gets out of check
+                        const stillInCheck = isInCheck(color);
+                        
+                        // Restore the position
+                        currentSquare.appendChild(piece);
+                        if (capturedPiece) {
+                            targetSquare.appendChild(capturedPiece);
+                        }
+                        
+                        // If this move gets out of check, it's not checkmate
+                        if (!stillInCheck) {
+                            return false;
+                        }
+                    }
+                }
+                
+                // No valid moves can get out of check - it's checkmate
+                return true;
+            }
+            
+            // Add function to check if king is in check
+            function isInCheck(color) {
+                const king = document.querySelector(`.piece[data-piece="king"][data-color="${color}"]`);
+                if (!king) return false;
+                
+                const kingSquare = king.parentElement;
+                const kingPos = getSquarePosition(kingSquare);
+                
+                // Check if any opponent piece can attack the king
+                const opponentColor = color === 'white' ? 'black' : 'white';
+                const opponentPieces = document.querySelectorAll(`.piece[data-color="${opponentColor}"]`);
+                
+                for (let piece of opponentPieces) {
+                    const pieceType = piece.dataset.piece;
+                    const pieceSquare = piece.parentElement;
+                    const piecePos = getSquarePosition(pieceSquare);
+                    
+                    if (canPieceAttack(pieceType, piecePos, kingPos, opponentColor)) {
+                        return true;
+                    }
+                }
+                
+                return false;
+            }
+            
+            // Add helper function to get square position
+            function getSquarePosition(square) {
+                const row = parseInt(square.dataset.row);
+                const col = parseInt(square.dataset.col);
+                return { row, col };
+            }
+            
+            // Add helper function to get square at position
+            function getSquareAt(row, col) {
+                return document.querySelector(`[data-row="${row}"][data-col="${col}"]`);
+            }
+            
+            // Modify the existing move validation to check for checkmate
+            function checkGameEnd() {
+                const currentPlayer = getCurrentPlayer(); // You'll need to implement this
+                const opponent = currentPlayer === 'white' ? 'black' : 'white';
+                
+                // Check for checkmate
+                if (isCheckmate(opponent)) {
+                    endGame(`Checkmate! ${currentPlayer} wins!`);
+                    return true;
+                }
+                
+                // Check for stalemate
+                if (isStalemate(opponent)) {
+                    endGame("Stalemate! It's a draw!");
+                    return true;
+                }
+                
+                return false;
+            }
+            
+            // Add function to end the game
+            function endGame(message) {
+                // Disable all piece interactions
+                const pieces = document.querySelectorAll('.piece');
+                pieces.forEach(piece => {
+                    piece.style.pointerEvents = 'none';
+                });
+                
+                // Update game status
+                const statusElement = document.getElementById('status');
+                if (statusElement) {
+                    statusElement.textContent = message;
+                    statusElement.classList.add('game-over');
+                }
+                
+                // Show game over modal
+                showGameOverModal(message);
+                
+                // Mark game as finished
+                window.gameFinished = true;
+            }
+            
+            // Add function to show game over modal
+            function showGameOverModal(message) {
+                const modal = document.getElementById('gameover-modal');
+                const messageElement = document.getElementById('gameover-message');
+                
+                if (modal && messageElement) {
+                    messageElement.textContent = message;
+                    modal.style.display = 'block';
+                    
+                    // Add animation class
+                    setTimeout(() => {
+                        modal.classList.add('show');
+                    }, 10);
+                }
+            }
+            
+            // Modify existing move handling to check for game end after each move
+            function handleMove(fromSquare, toSquare) {
+                // ... existing move logic ...
+                
+                // After successful move, check for game end
+                setTimeout(() => {
+                    checkGameEnd();
+                }, 100); // Small delay to ensure DOM updates
+            }
+        });
+
+    </script>
+
+    <script src="chess.js"></script>
+    <script src="chessboard.js"></script>
+</body>
+</html>
